@@ -1,0 +1,24 @@
+# 미디어 원본·렌더링 결과물 (로컬 전용)
+assets/
+outputs/
+*.mp4
+*.mov
+
+# 오디오·임시 미디어
+*.wav
+*.mp3
+*.m4a
+
+# 비밀·환경 설정
+.env
+.env.*
+
+# 의존성·캐시
+node_modules/
+__pycache__/
+.venv/
+*.pyc
+
+# OS·편집기
+.DS_Store
+Thumbs.db
