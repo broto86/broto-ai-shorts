@@ -1,6 +1,8 @@
 # 미디어 원본·렌더링 결과물 (로컬 전용)
 assets/
 outputs/
+output/
+input/
 *.mp4
 *.mov
 
