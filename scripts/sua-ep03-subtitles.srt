@@ -1,0 +1,49 @@
+1
+00:00:00,200 --> 00:00:01,750
+삑! — 빨간 X
+Beep! — Red X.
+
+2
+00:00:01,750 --> 00:00:03,320
+카드가 안 찍힌다
+The card won't read.
+
+3
+00:00:03,430 --> 00:00:05,950
+Stop! 여기서 팁!
+Wait — Quick Korea Tip!
+
+4
+00:00:05,950 --> 00:00:07,960
+한국어 한마디면 끝!
+One Korean phrase fixes it.
+
+5
+00:00:08,150 --> 00:00:09,550
+노란 HELP 버튼 누르고 →
+Press the yellow HELP button, then say:
+
+6
+00:00:09,550 --> 00:00:12,960
+잘못 찍었어요! (Jal-mot jji-geo-sseo-yo!)
+I tapped the wrong gate!
+
+7
+00:00:13,120 --> 00:00:14,550
+역무원이 와서 해결!
+Station staff helps you out.
+
+8
+00:00:14,550 --> 00:00:16,350
+도와주세요! (Do-wa-ju-se-yo!)
+Help me, please!
+
+9
+00:00:16,350 --> 00:00:17,960
+감사합니다! (Gam-sa-ham-ni-da!)
+Thank you!
+
+10
+00:00:18,000 --> 00:00:21,500
+[Recap] 지하철 개찰구 오류
+1) 잘못 찍었어요! (Wrong gate tap) 2) 도움 버튼(HELP) 누르기 (Press HELP) 3) 15분 내 재승차 (15-min re-entry)

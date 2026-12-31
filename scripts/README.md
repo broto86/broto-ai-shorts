@@ -10,8 +10,10 @@
 | --- | --- |
 | `render_ep01.py` | **ep01 최종 렌더러** — 컷 정규화(1080×1920, 30fps CFR) → 0.2s 크로스디졸브 → 선택 자막 번인·효과음 믹스·루프 테일 → loudnorm(-14 LUFS) → `+faststart` MP4 |
 | `ep01-subtitles.srt` | ep01 자막 샘플 4줄 (최종 19.4초 타임라인 기준, 편집해서 그대로 사용) |
+| `render_sua_ep03_fastcut.py` | **sua-ep03 22초 빠른 템포 프리뷰 렌더러** (PIL 오버레이) — cut02 삭제 · cut03 프리즈 스냅줌 · cut04/05 핵심 한국어 크림슨 카드 · cut06 1.35× 상반신 크롭 + Recap 카드 · 합성 SFX · 720×1280 · `-14 LUFS` → **21.50초** |
+| `sua-ep03-subtitles.srt` | sua-ep03 21.5초 빠른 템포 한·영 병기 자막 10큐 (KR + 로마자 + EN) |
 
-관련 문서: [`drafts/ep01-edit-guide.md`](../drafts/ep01-edit-guide.md) (편집·자막·SFX·루프 기준), [`CLAUDE.md`](../CLAUDE.md) (규격·정책).
+관련 문서: [`drafts/ep01-edit-guide.md`](../drafts/ep01-edit-guide.md) (편집·자막·SFX·루프 기준), [`drafts/sua-ep03-edit-guide.md`](../drafts/sua-ep03-edit-guide.md) (수아 3편 22초 빠른 템포·한영 자막·핵심 한국어·cut06 크롭·SFX 큐시트), [`CLAUDE.md`](../CLAUDE.md) (규격·정책).
 
 ## 디렉토리 구조 (로컬 전용 파일은 커밋 금지)
 
@@ -92,6 +94,36 @@ python3 scripts/render_ep01.py --input-dir /경로/ep01 \
 | 기본 (`--no-subtitles`) | 19.40s | 582 | 1080×1920, 18.0MB | -14.3 LUFS / TP -1.84 dBTP |
 | `--subtitles … --loop-tail` | 19.20s | 576 | 1080×1920, 18.1MB | -14.3 LUFS / TP -1.85 dBTP |
 | `--sfx-dir …` | 19.40s | 582 | 1080×1920, 18.0MB | -14.4 LUFS / TP -1.85 dBTP |
+
+## 수아 EP03 22초 빠른 템포 프리뷰 (`render_sua_ep03_fastcut.py`)
+
+지금 있는 5초 클립(`cut01~06.mp4`)만으로 **새 영상 재생성 없이** 21.50초 프리뷰를 만든다.
+(Pillow 필요: `pip install pillow`)
+
+```bash
+# 0) 타임라인만 확인
+python3 scripts/render_sua_ep03_fastcut.py --input-dir assets/sua-ep03 --dry-run
+
+# 1) 720×1280 프리뷰 + 6프레임 확인 시트(3×2)
+python3 scripts/render_sua_ep03_fastcut.py \
+  --input-dir assets/sua-ep03 \
+  --output output/sua-ep03-fastcut-v2.mp4 \
+  --sheet output/fastcut_v2_sheet.png
+```
+
+| 컷 | 최종 구간(초) | 원본 | 비고 |
+| --- | --- | --- | --- |
+| cut01 | 0.00–3.40 | 0.00–3.40 | 훅: 카드 태그 → 삑! 빨간 X |
+| cut02 | — | **미사용** | 0.2초 뒤 얼굴 드리프트 → 삭제 |
+| cut03 | 3.40–8.00 | 0.25–4.45 | 0.4s 프리즈(0.25s 프레임) 스냅줌 1.00→1.10× + 4.2s 재생 + 화이트 플래시 0.14s |
+| cut04 | 8.00–13.00 | 0.00–5.00 | HELP 버튼 → **잘못 찍었어요! (Jal-mot jji-geo-sseo-yo!)** |
+| cut05 | 13.00–18.00 | 0.00–5.00 | 역무원 도움 → 초록 화살표 → **도와주세요! / 감사합니다!** (자막 상단) |
+| cut06 | 18.00–21.50 | 1.50–5.00 | **1.35× 상반신 크롭**(crop 720×1280 @111,230) + Recap 카드 (하체 블러 가림) |
+
+- **오버레이:** Pillow로 자막 PNG를 만들어 bbox 크기로 잘라 `overlay` — 일반 자막(KR 흰 볼드 + EN 골드), 핵심 한국어 크림슨 카드(KR 84px + 로마자 + EN), Recap 아이보리/크림슨 카드, 상단 `@suakoreahacks` 워터마크(cut01·cut03).
+- **오디오:** 원본 오디오 -12dB 앰비언스 + 스크립트가 직접 합성하는 SFX(삑!·띵·뿌잉·띠딩·화음) → 선형 게인 + `alimiter`(0.78) 수렴으로 `-14 LUFS` / TP ≤ -1.5 dBTP.
+- **자동 검증:** 21.500s · 720×1280 · H.264/AAC · ≤10MB · 음량·TP 경고. 실측(2026-12-31): 645프레임 · 5.51MB · -14.20 LUFS · TP -1.74 dBTP.
+- 상세 스펙·한국어 병기 원칙·TTS 가이드·SFX 큐시트: [`drafts/sua-ep03-edit-guide.md`](../drafts/sua-ep03-edit-guide.md).
 
 ## 효과음 큐 형식 (`--sfx-dir`)
 
